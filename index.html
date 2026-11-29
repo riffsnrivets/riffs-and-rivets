@@ -2,6 +2,9 @@
 layout: null
 ---
 {% capture studio %}{% include_relative Riffs-and-Rivets.html %}{% endcapture %}
+{% if studio contains 'id="maybe-title"' %}
+{{ studio }}
+{% else %}
 {% capture css_close %}
 .release-index{padding-top:0}
 .release-index-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-bottom:18px}
@@ -150,3 +153,4 @@ layout: null
   | replace_first: '<div class="footer-links">', '<div class="footer-links"><a href="https://www.instagram.com/riffsnrivets/">Instagram · @riffsnrivets</a>'
   | replace_first: '</body>', scripts
 }}
+{% endif %}
